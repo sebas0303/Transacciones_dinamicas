@@ -1,6 +1,8 @@
 package com.example.transaccionesdinamicas
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -11,10 +13,33 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        val root = findViewById<android.view.View>(R.id.main)
+        val initialLeft = root.paddingLeft
+        val initialTop = root.paddingTop
+        val initialRight = root.paddingRight
+        val initialBottom = root.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(
+                initialLeft + systemBars.left,
+                initialTop + systemBars.top,
+                initialRight + systemBars.right,
+                initialBottom + systemBars.bottom
+            )
             insets
+        }
+
+        findViewById<Button>(R.id.btnEjercicio1).setOnClickListener {
+            startActivity(Intent(this, Ejercicio1Activity::class.java))
+        }
+        findViewById<Button>(R.id.btnEjercicio3).setOnClickListener {
+            startActivity(Intent(this, SwipeActivity::class.java))
+        }
+        findViewById<Button>(R.id.btnEjercicio4).setOnClickListener {
+            startActivity(Intent(this, TabbedActivity::class.java))
+        }
+        findViewById<Button>(R.id.btnEjercicio5).setOnClickListener {
+            startActivity(Intent(this, DrawerActivity::class.java))
         }
     }
 }
