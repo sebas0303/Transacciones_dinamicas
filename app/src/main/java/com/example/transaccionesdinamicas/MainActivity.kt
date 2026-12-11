@@ -41,5 +41,8 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnEjercicio5).setOnClickListener {
             startActivity(Intent(this, DrawerActivity::class.java))
         }
+        findViewById<Button>(R.id.btnLaboratorio1).setOnClickListener {
+            startActivity(Intent(this, ConsejoElrondActivity::class.java))
+        }
     }
 }
