@@ -32,6 +32,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnEjercicio1).setOnClickListener {
             startActivity(Intent(this, Ejercicio1Activity::class.java))
         }
+        findViewById<Button>(R.id.btnEjercicio2).setOnClickListener {
+            startActivity(Intent(this, Ejercicio2Activity::class.java))
+        }
         findViewById<Button>(R.id.btnEjercicio3).setOnClickListener {
             startActivity(Intent(this, SwipeActivity::class.java))
         }

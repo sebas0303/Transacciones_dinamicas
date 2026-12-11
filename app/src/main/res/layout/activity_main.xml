@@ -26,6 +26,13 @@
         android:text="Ejercicio 1: Intercambio Dinámico" />
 
     <Button
+        android:id="@+id/btnEjercicio2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="Ejercicio 2: Fragmento Reutilizable" />
+
+    <Button
         android:id="@+id/btnEjercicio3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
